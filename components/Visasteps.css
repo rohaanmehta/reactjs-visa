@@ -1,0 +1,130 @@
+:root {
+  --red: #ff3d3d;
+  --dark: #111;
+  --gray: #777;
+}
+
+.steps-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #fff, #f7f7f7);
+}
+
+.title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 80px;
+}
+
+.title span {
+  color: var(--red);
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.step {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px 20px 40px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  animation: slideUp 1s ease forwards;
+}
+
+.step-number {
+  position: absolute;
+  top: -18px;
+  left: 20px;
+  background: var(--dark);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.icon {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, var(--red), #ff7b7b);
+  margin: 20px auto;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(255, 61, 61, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.icon img {
+  width: 40px;
+  filter: invert(1);
+}
+
+.step h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.step:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* connectors */
+.connector {
+  position: absolute;
+  top: 125px;
+  width: 90px;
+  border-top: 2px dashed #ddd;
+  animation: dash 2s linear infinite;
+}
+
+.c1 { left: 260px; }
+.c2 { left: 560px; }
+.c3 { left: 860px; }
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes dash {
+  from { border-color: #ddd; }
+  to { border-color: transparent; }
+}
+
+@media (max-width: 1200px) {
+  .connector {
+    display: none;
+  }
+}
